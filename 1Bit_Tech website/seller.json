@@ -1,0 +1,76 @@
+[
+  {
+    "id": "001",
+    "title": "Dell Precision Workstation",
+    "tier": "Refurbished",
+    "category": "Desktop Workstation",
+    "status": "available",
+    "price": 500,
+    "price_label": "$500",
+    "summary": "Midrange RTX and Xeon Sleeper",
+    "tags": [
+      "2060",
+      "RTX",
+      "1080p",
+      "upgradable",
+      "ssd"
+    ],
+    "images": [
+      {
+        "url": "./Photos/20260819_164619.jpg",
+        "alt": "Front view"
+      },
+      {
+        "url": "./photos/20260819_163945.jpg",
+        "alt": "Interior layout"
+      },
+      {
+        "url": "./Photos/20260819_164051.jpg",
+        "alt": "Rear I/O and PSU"
+      }
+    ],
+    "highlights": {
+      "gpu": "NVIDIA RTX 2060 6GB",
+      "cpu": "Xeon 2680 v4",
+      "ram": "16GB DDR4 2400"
+    },
+    "specs": {
+      "cpu": [
+        {
+          "label": "Xeon 2680 v4",
+          "detail": "14C / 28T Intel Processor, 2.4 GHz base"
+        }
+      ],
+      "gpu": [
+        {
+          "label": "RTX 2060",
+          "detail": "Zotac Nvidia RTX 2060 6GB"
+        }
+      ],
+      "ram": [
+        {
+          "label": "16GB",
+          "detail": "Samsung DDR4 2400 (4x 4GB quad-channel)"
+        }
+      ],
+      "motherboard": [
+        {
+          "label": "Dell Motherboard HHV7N",
+          "detail": "LGA 2011 socket, Intel C612 chipset"
+        }
+      ],
+      "psu": [
+        {
+          "label": "Dell PSU AC425EF-02",
+          "detail": "425W 80+ gold, Hot Swappable, Includes 8 Pin Pcie"
+        }
+      ],
+      "storage": [
+        {
+          "label": "256gb SSD",
+          "detail": "Teamgroup ax2 256GB Sata"
+        }
+      ]
+    }
+  }
+]
