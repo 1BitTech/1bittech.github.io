@@ -54,8 +54,8 @@
       ],
       "motherboard": [
         {
-          "label": "Dell OEM Motherboard",
-          "detail": ""
+          "label": "Dell Motherboard YRTRT",
+          "detail": "LGA 2011, Intel C612 Chipset"
         }
       ],
       "psu": [
@@ -67,7 +67,7 @@
       "storage": [
         {
           "label": "Drive 1",
-          "detail": "256GB Sata OS drive"
+          "detail": "256GB SATA OS drive"
         }
       ],
       "os": [
