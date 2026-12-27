@@ -1,0 +1,48 @@
+[
+  {
+    "id": "part-gpu-demo-01",
+    "title": "Bench-Tested Discrete GPU \u2014 Demo Part",
+    "tier": "GPU",
+    "category": "parts",
+    "status": "available",
+    "price": 0,
+    "price_label": "$000",
+    "summary": "Stress-tested graphics card with fresh thermal paste and clean fan shroud.",
+    "tags": [
+      "gpu",
+      "tested",
+      "parts"
+    ],
+    "images": [
+      {
+        "url": "./photos/demo-front.svg",
+        "alt": "GPU front view"
+      }
+    ],
+    "highlights": {
+      "part": "8GB GDDR6 Graphics Card",
+      "condition": "Cleaned & repasted, FurMark verified",
+      "interface": "PCIe x16, 8-pin power"
+    },
+    "specs": {
+      "part": [
+        {
+          "label": "Model",
+          "detail": "Replace with exact GPU model & VRAM"
+        }
+      ],
+      "condition": [
+        {
+          "label": "Testing",
+          "detail": "Cleaned heatsink, fresh paste, stress tested"
+        }
+      ],
+      "interface": [
+        {
+          "label": "Slot / Power",
+          "detail": "PCIe x16, requires 1x 8-pin PCIe cable"
+        }
+      ]
+    }
+  }
+]

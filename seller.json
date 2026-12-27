@@ -1,0 +1,81 @@
+[
+  {
+    "id": "01001",
+    "title": "Dell Precision 5810",
+    "tier": "Refurbished",
+    "category": "desktop",
+    "status": "available",
+    "price": 500,
+    "price_label": "$500 Negotiable",
+    "summary": "Reliable Plug and Play Desktop For 1080p Gaming and Workstation Use",
+    "tags": [
+      "RTX",
+      "1440p",
+      "upgradable",
+      "Windows"
+    ],
+    "images": [
+      {
+        "url": "./Photos/20260819_164619.jpg",
+        "alt": "Front view"
+      },
+      {
+        "url": "./Photos/20260819_163945.jpg",
+        "alt": "Interior layout"
+      },
+      {
+        "url": "./photos/20260819_164051.jpg",
+        "alt": "Rear I/O and PSU"
+      }
+    ],
+    "highlights": {
+      "gpu": "NVIDIA RTX 2060 6GB",
+      "cpu": "Xeon 2680 V4",
+      "ram": "16GB DDR4 2400"
+    },
+    "specs": {
+      "cpu": [
+        {
+          "label": "Xeon 2680 V4",
+          "detail": "14C / 28T processor, 2.4 GHz base"
+        }
+      ],
+      "gpu": [
+        {
+          "label": "NVIDIA RTX 2060 6GB",
+          "detail": "Zotac ZT-T20600H-10M"
+        }
+      ],
+      "ram": [
+        {
+          "label": "16GB DDR4 2400",
+          "detail": "Samsung DDR4 2400T (4x 4GB quad-channel)"
+        }
+      ],
+      "motherboard": [
+        {
+          "label": "Dell OEM Motherboard",
+          "detail": ""
+        }
+      ],
+      "psu": [
+        {
+          "label": "Dell PSU AC425EF-02",
+          "detail": "425W 80+ Gold, Pcie 6+2 Pin"
+        }
+      ],
+      "storage": [
+        {
+          "label": "Drive 1",
+          "detail": "256GB Sata OS drive"
+        }
+      ],
+      "os": [
+        {
+          "label": "Windows 11 Pro",
+          "detail": "Activated Unlocked"
+        }
+      ]
+    }
+  }
+]

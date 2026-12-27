@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBCs & Board Components | 1bit_tech</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-alt: #182030;
+      --border: #252e42;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #00d4ff;
+      --accent-soft: #9db2c9;
+      --accent-soft-bg: rgba(157, 178, 201, 0.12);
+      --green: #22c55e;
+      --red: #ef4444;
+
+      --radius-panel: 8px;
+      --radius-chip: 6px;
+      --section-pad: 72px;
+      --container-max: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    code { color: var(--accent-soft); font-family: ui-monospace, monospace; }
+    .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+    .muted { color: var(--muted); }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: var(--radius-chip);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #051018; }
+    .btn-primary:hover { background: #38e0ff; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent-soft) 50%, var(--border));
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 14, 20, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .brand small { color: var(--accent-soft); font-size: 0.78rem; font-weight: 600; margin-left: 6px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent-soft); }
+
+    footer { padding: 44px 0; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--border); }
+
+    /* Fast, snappy bench transition curtain */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b0e14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: all;
+    }
+    #page-loader.is-ready {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-box {
+      width: min(320px, 84vw);
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent-soft) 45%, var(--border));
+      border-radius: var(--radius-panel);
+      padding: 18px 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    .loader-brand { color: var(--text); font-weight: 800; }
+    .loader-brand span { color: var(--accent); }
+    .loader-track {
+      height: 3px;
+      width: 100%;
+      background: #080b10;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+      border-radius: 2px;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: loader-pulse 900ms ease-in-out infinite alternate;
+    }
+    #page-loader.is-ready .loader-bar {
+      width: 100%;
+      animation: none;
+    }
+    @keyframes loader-pulse {
+      0% { transform: translateX(-15%); width: 35%; }
+      100% { transform: translateX(130%); width: 55%; }
+    }
+
+    main { padding: 48px 0 72px; }
+    .sub-nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 22px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-panel); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .card:hover { border-color: var(--accent-soft); background: var(--surface-alt); }
+    .meta { display: flex; justify-content: space-between; font-family: monospace; font-size: 0.78rem; color: var(--accent-soft); margin-bottom: 6px; }
+    .avail { color: var(--green); }
+    .sold { color: var(--red); }
+    .mini-specs { list-style: none; margin: 10px 0; font-size: 0.85rem; color: var(--muted); display: grid; gap: 4px; }
+    .mini-specs strong { color: var(--accent-soft); font-family: ui-monospace, monospace; font-size: 0.76rem; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
+    .price { color: var(--green); font-weight: 800; font-size: 1.15rem; }
+    input, select { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-chip); padding: 8px 12px; }
+
+    .gallery-wrap { position: relative; margin-bottom: 10px; }
+    .photo-scroller { display: flex; gap: 8px; overflow-x: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 0; }
+    .photo-scroller::-webkit-scrollbar { display: none; }
+    .photo-scroller img { flex: 0 0 100%; width: 100%; aspect-ratio: 3 / 4; height: auto; max-height: 420px; object-fit: cover; object-position: center; border-radius: 7px; background: #080b10; scroll-snap-align: start; border: 1px solid var(--border); margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">1bit<span>_tech</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="store.html">Computers</a>
+        <a class="active" href="parts.html">Parts/Misc</a>
+        <a href="socials.html">Socials</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Single Board Computers & Small Board Components</h1>
+    <p class="muted" style="margin-top:6px;">Microcontrollers, SBCs, dev boards, and compact embedded hardware compact embedded hardware with full spec sheets.</p>
+        <div class="sub-nav">
+      <a class="btn btn-ghost" href="store.html">Complete PCs</a>
+      <a class="btn btn-ghost" href="parts.html">Parts for Sale</a>
+      <a class="btn btn-ghost" href="boards.html">SBCs &amp; Board Components</a>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Filter by title, part, spec, tag..." />
+      <select id="status-filter">
+        <option value="all">All statuses</option>
+        <option value="available">Available</option>
+        <option value="sold">Sold</option>
+      </select>
+    </div>
+    <div id="catalog-grid" class="grid"></div>
+  </main>
+  <footer><div class="wrap"><p>© 2026 1bit_tech</p></div></footer>
+  <script>
+    window.__usesAsyncDataReady = true;
+    let ALL_ITEMS = [];
+    const SPEC_KEYS = ["mcu", "io", "power"];
+    const JSON_SOURCE = "boards.json";
+    const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    function normalizeImgUrl(url) {
+      const raw = String(url || "").trim();
+      if (!raw) return "";
+      if (raw.startsWith("/photos/")) return "." + raw;
+      return raw;
+    }
+
+    function render() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const st = document.getElementById("status-filter").value;
+      const list = ALL_ITEMS.filter(item => {
+        const matchSt = st === "all" || String(item.status || "available").toLowerCase() === st;
+        const hay = JSON.stringify(item).toLowerCase();
+        return matchSt && (!q || hay.includes(q));
+      });
+
+      document.getElementById("catalog-grid").innerHTML = list.map(item => {
+        const h = item.highlights || {};
+        const imgs = (item.images || []).filter(i => i && i.url).map(i => ({ ...i, url: normalizeImgUrl(i.url) }));
+        const slides = imgs.map(i => `<img src="${esc(i.url)}" alt="${esc(i.alt || item.title)}" loading="lazy">`).join("");
+        const galleryHtml = imgs.length
+          ? `<div class="gallery-wrap"><div id="scroller-${esc(item.id)}" class="photo-scroller">${slides}</div></div>`
+          : "";
+        const sold = String(item.status || "").toLowerCase() === "sold";
+        const specLines = SPEC_KEYS.map(k => {
+          const val = h[k] || item.specs?.[k]?.[0]?.detail || "";
+          if (!val) return "";
+          return `<li><strong>${esc(k.toUpperCase())}:</strong> ${esc(val)}</li>`;
+        }).join("");
+
+        const detailUrl = JSON_SOURCE === "seller.json"
+          ? `specs.html?id=${encodeURIComponent(item.id)}`
+          : `specs.html?source=${encodeURIComponent(JSON_SOURCE)}&id=${encodeURIComponent(item.id)}`;
+
+        return `
+          <article class="card">
+            <div>
+              ${galleryHtml}
+              <div class="meta">
+                <span>${esc(item.tier || item.category || "hardware")}</span>
+                <span class="${sold ? "sold" : "avail"}">${esc(item.status || "available")}</span>
+              </div>
+              <h3>${esc(item.title || item.id)}</h3>
+              <ul class="mini-specs">${specLines}</ul>
+            </div>
+            <div class="card-foot">
+              <span class="price">${esc(item.price_label || (item.price != null ? "$" + item.price : ""))}</span>
+              <a class="btn btn-primary" href="${detailUrl}">See Full Specs</a>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p class="muted">No matching boards or components listed right now.</p>`;
+
+      wireHoverScrollers();
+    }
+
+    function wireHoverScrollers() {
+      document.querySelectorAll("#catalog-grid .card").forEach((card) => {
+        const scroller = card.querySelector(".photo-scroller");
+        if (!scroller) return;
+        const slides = scroller.querySelectorAll("img");
+        const total = slides.length;
+        if (total <= 1) return;
+
+        let timer = null;
+
+        function goTo(index, instant = false) {
+          const idx = ((index % total) + total) % total;
+          const width = scroller.clientWidth || 1;
+          scroller.scrollTo({ left: idx * width, behavior: instant ? "auto" : "smooth" });
+        }
+
+        function stopHover(reset = true) {
+          if (timer) { clearInterval(timer); timer = null; }
+          if (reset) goTo(0, false);
+        }
+
+        card.addEventListener("pointerenter", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          stopHover(false);
+          timer = setInterval(() => {
+            const active = Math.round(scroller.scrollLeft / (scroller.clientWidth || 1));
+            goTo(active + 1, false);
+          }, 2000);
+        });
+
+        card.addEventListener("pointerleave", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          stopHover(true);
+        });
+
+        card.addEventListener("focusout", (e) => {
+          if (!card.contains(e.relatedTarget)) stopHover(true);
+        });
+      });
+    }
+
+    fetch(`./${JSON_SOURCE}?t=${Date.now()}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        ALL_ITEMS = Array.isArray(d) ? d : [];
+        render();
+        if (window.__benchLoaderReady) window.__benchLoaderReady();
+      })
+      .catch(() => {
+        document.getElementById("catalog-grid").innerHTML = `<p class="muted">Could not load ${JSON_SOURCE}.</p>`;
+        if (window.__benchLoaderReady) window.__benchLoaderReady();
+      });
+
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("status-filter").addEventListener("change", render);
+  </script>
+  <script>
+    (function () {
+      const MIN_HOLD_MS = 140;
+      const MAX_WAIT_MS = 1600;
+      const startedAt = performance.now();
+      let dismissed = false;
+
+      function ensureLoader() {
+        let el = document.getElementById("page-loader");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "page-loader";
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          el.innerHTML = `
+            <div class="loader-box">
+              <div class="loader-top">
+                <span class="loader-brand">1bit<span>_tech</span></span>
+                <span id="loader-status">SYNCING</span>
+              </div>
+              <div class="loader-track"><div class="loader-bar"></div></div>
+            </div>
+          `;
+          document.body.prepend(el);
+        }
+        return el;
+      }
+
+      function waitForImages(timeoutMs) {
+        const imgs = Array.from(document.images || []);
+        const pending = imgs.filter(img => !img.complete);
+        if (!pending.length) return Promise.resolve();
+        return Promise.race([
+          Promise.all(pending.map(img => new Promise(resolve => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          }))),
+          new Promise(resolve => setTimeout(resolve, timeoutMs))
+        ]);
+      }
+
+      function hideLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        const el = ensureLoader();
+        const status = document.getElementById("loader-status");
+        if (status) status.textContent = "READY";
+        const elapsed = performance.now() - startedAt;
+        const waitMore = Math.max(0, MIN_HOLD_MS - elapsed);
+        setTimeout(() => { el.classList.add("is-ready"); }, waitMore);
+      }
+
+      window.__benchLoaderReady = function () {
+        const remaining = Math.max(250, MAX_WAIT_MS - (performance.now() - startedAt));
+        waitForImages(remaining).then(hideLoader);
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        ensureLoader();
+        setTimeout(() => {
+          if (!window.__usesAsyncDataReady) window.__benchLoaderReady();
+        }, 60);
+        setTimeout(hideLoader, MAX_WAIT_MS);
+      });
+
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("a");
+        if (!link) return;
+        if (link.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+        let url;
+        try { url = new URL(href, window.location.href); } catch { return; }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.hash) return;
+        e.preventDefault();
+        const loader = ensureLoader();
+        const status = document.getElementById("loader-status");
+        if (status) status.textContent = "LOADING";
+        loader.classList.remove("is-ready");
+        dismissed = false;
+        setTimeout(() => { window.location.href = url.href; }, 95);
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          dismissed = false;
+          hideLoader();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

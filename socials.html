@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socials | 1bit_tech</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-alt: #182030;
+      --border: #252e42;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #00d4ff;
+      --accent-soft: #9db2c9;
+      --accent-soft-bg: rgba(157, 178, 201, 0.12);
+      --green: #22c55e;
+      --red: #ef4444;
+
+      --radius-panel: 8px;
+      --radius-chip: 6px;
+      --section-pad: 72px;
+      --container-max: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    code { color: var(--accent-soft); font-family: ui-monospace, monospace; }
+    .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+    .muted { color: var(--muted); }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: var(--radius-chip);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #051018; }
+    .btn-primary:hover { background: #38e0ff; }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent-soft) 50%, var(--border));
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 14, 20, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .brand small { color: var(--accent-soft); font-size: 0.78rem; font-weight: 600; margin-left: 6px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent-soft); }
+
+    footer { padding: 44px 0; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--border); }
+
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b0e14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: all;
+    }
+    #page-loader.is-ready {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-box {
+      width: min(320px, 84vw);
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent-soft) 45%, var(--border));
+      border-radius: var(--radius-panel);
+      padding: 18px 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+    .loader-brand { color: var(--text); font-weight: 800; }
+    .loader-brand span { color: var(--accent); }
+    .loader-track {
+      height: 3px;
+      width: 100%;
+      background: #080b10;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+      border-radius: 2px;
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: loader-pulse 900ms ease-in-out infinite alternate;
+    }
+    #page-loader.is-ready .loader-bar {
+      width: 100%;
+      animation: none;
+    }
+    @keyframes loader-pulse {
+      0% { transform: translateX(-15%); width: 35%; }
+      100% { transform: translateX(130%); width: 55%; }
+    }
+
+    main { padding: 56px 0 80px; }
+    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 28px; }
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent-soft);
+      border-radius: var(--radius-panel);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .social-card:hover { border-color: var(--accent); background: var(--surface-alt); }
+    .platform-tag { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .social-card h2 { font-size: 1.35rem; margin: 6px 0 8px; }
+    .handle { font-family: ui-monospace, monospace; font-size: 0.88rem; color: var(--accent-soft); margin-bottom: 10px; }
+  </style>
+  <style>
+    .socials-wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 88px; }
+    .socials-wrap h1 { font-size: clamp(1.8rem, 3.5vw, 2.3rem); margin-bottom: 8px; }
+    .socials-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 28px; }
+    .social-link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .social-link-card:hover { border-color: var(--accent); background: var(--surface-alt); }
+    .social-link-card h2 { font-size: 1.25rem; color: var(--text); }
+    .socials-actions { margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">1bit<span>_tech</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="store.html">Computers</a>
+        <a href="parts.html">Parts/Misc</a>
+        <a class="active" href="socials.html">Socials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="socials-wrap">
+    <h1>Socials</h1>
+    <p class="muted">Find 1bit_tech on YouTube and TikTok.</p>
+    <div class="socials-list">
+      <a class="social-link-card" href="https://www.youtube.com/@1bit_tech" target="_blank" rel="noopener noreferrer">
+        <h2>YouTube</h2>
+        <span class="btn btn-primary" style="align-self:flex-start;">@1bit_tech</span>
+      </a>
+      <a class="social-link-card" href="https://www.tiktok.com/@1bit_tech" target="_blank" rel="noopener noreferrer">
+        <h2>TikTok</h2>
+        <span class="btn btn-primary" style="align-self:flex-start;">@1bit_tech</span>
+      </a>
+    </div>
+    <div class="socials-actions">
+      <a class="btn btn-ghost" href="contact.html">Contact Us</a>
+    </div>
+  </main>
+
+  <footer><div class="wrap"><p>© 2026 1bit_tech</p></div></footer>
+  <script>
+    (function () {
+      const MIN_HOLD_MS = 140;
+      const MAX_WAIT_MS = 1600;
+      const startedAt = performance.now();
+      let dismissed = false;
+
+      function ensureLoader() {
+        let el = document.getElementById("page-loader");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "page-loader";
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          el.innerHTML = `
+            <div class="loader-box">
+              <div class="loader-top">
+                <span class="loader-brand">1bit<span>_tech</span></span>
+                <span id="loader-status">SYNCING</span>
+              </div>
+              <div class="loader-track"><div class="loader-bar"></div></div>
+            </div>
+          `;
+          document.body.prepend(el);
+        }
+        return el;
+      }
+
+      function waitForImages(timeoutMs) {
+        const imgs = Array.from(document.images || []);
+        const pending = imgs.filter(img => !img.complete);
+        if (!pending.length) return Promise.resolve();
+        return Promise.race([
+          Promise.all(pending.map(img => new Promise(resolve => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          }))),
+          new Promise(resolve => setTimeout(resolve, timeoutMs))
+        ]);
+      }
+
+      function hideLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        const el = ensureLoader();
+        const status = document.getElementById("loader-status");
+        if (status) status.textContent = "READY";
+        const elapsed = performance.now() - startedAt;
+        const waitMore = Math.max(0, MIN_HOLD_MS - elapsed);
+        setTimeout(() => { el.classList.add("is-ready"); }, waitMore);
+      }
+
+      window.__benchLoaderReady = function () {
+        const remaining = Math.max(250, MAX_WAIT_MS - (performance.now() - startedAt));
+        waitForImages(remaining).then(hideLoader);
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        ensureLoader();
+        setTimeout(() => {
+          if (!window.__usesAsyncDataReady) window.__benchLoaderReady();
+        }, 60);
+        setTimeout(hideLoader, MAX_WAIT_MS);
+      });
+
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("a");
+        if (!link) return;
+        if (link.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+        let url;
+        try { url = new URL(href, window.location.href); } catch { return; }
+        if (url.origin !== window.location.origin) return;
+        if (url.pathname === window.location.pathname && url.hash) return;
+        e.preventDefault();
+        const loader = ensureLoader();
+        const status = document.getElementById("loader-status");
+        if (status) status.textContent = "LOADING";
+        loader.classList.remove("is-ready");
+        dismissed = false;
+        setTimeout(() => { window.location.href = url.href; }, 95);
+      });
+
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          dismissed = false;
+          hideLoader();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>

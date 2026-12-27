@@ -1,0 +1,48 @@
+[
+  {
+    "id": "sbc-demo-01",
+    "title": "Single Board Computer \u2014 Demo Listing",
+    "tier": "SBC",
+    "category": "sbc",
+    "status": "available",
+    "price": 0,
+    "price_label": "$00",
+    "summary": "Compact single board computer / microcontroller development hardware tested on the bench.",
+    "tags": [
+      "sbc",
+      "embedded",
+      "gpio"
+    ],
+    "images": [
+      {
+        "url": "./photos/demo-inside.svg",
+        "alt": "Board top view"
+      }
+    ],
+    "highlights": {
+      "mcu": "Quad-Core ARM / STM32 SoC",
+      "io": "GPIO header, USB-C, microSD",
+      "power": "5V DC USB-C / 3.3V logic"
+    },
+    "specs": {
+      "mcu": [
+        {
+          "label": "Processor / MCU",
+          "detail": "Replace with exact SBC or microcontroller chip"
+        }
+      ],
+      "io": [
+        {
+          "label": "Interfaces",
+          "detail": "UART, SPI, I2C, GPIO pins, microSD slot"
+        }
+      ],
+      "power": [
+        {
+          "label": "Input",
+          "detail": "5V USB-C power input, 3.3V GPIO logic"
+        }
+      ]
+    }
+  }
+]
